@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bán trái cây ngon</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>Bán trái cây ngon</h1>
+
+    <div id="cartBox">
+        <div class="cart-icon" onclick="toggleCart()">
+            🛒 <span id="cartCount">0</span>
+        </div>
+
+        <h2>Giỏ hàng</h2>
+
+        <table border="1" id="cart">
+            <tr>
+                <th>Tên</th>
+                <th>Giá</th>
+                <th>Đường</th>
+                <th>Đá</th>
+                <th>Size</th>
+                <th>Số lượng</th>
+                <th>Tổng tiền</th>
+                <th>Xóa</th>
+            </tr>
+        </table>
+
+        <h3 id="sum">Tổng tiền: 0</h3>
+
+    </div>
+
+    <h2>Đặt đơn</h2>
+
+    <table border="1" id="orders"></table>
+
+    <button class="order-btn" onclick="order()">Order</button>
+
+    <h2>Nước đã order</h2>
+
+    <div id="billList"></div>
+
+    <table border="1">
+
+        <tr>
+            <th>STT</th>
+            <th>Tên đồ uống</th>
+            <th>Giá</th>
+            <th>Thêm đường</th>
+            <th>Thêm đá</th>
+            <th>Size</th>
+            <th>Số lượng</th>
+            <th>Chọn</th>
+        </tr>
+
+        <tr>
+            <td>1</td>
+            <td>sinh tố bơ</td>
+
+            <td>
+                <select onchange="autoSize(this)">
+                    <option value="">Chọn giá</option>
+                    <option value="20000">20.000</option>
+                    <option value="25000">25.000</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn đường</option>
+                    <option value="Ít đường">Ít đường</option>
+                    <option value="Vừa">Vừa</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn đá</option>
+                    <option value="Ít đá">Ít đá</option>
+                    <option value="Vừa">Vừa</option>
+                    <option value="Nhiều">Nhiều</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn size</option>
+                    <option value="500ml">500ml</option>
+                    <option value="750ml">750ml</option>
+                </select>
+            </td>
+
+            <td>
+                <input type="number" min="1" value="1">
+            </td>
+
+            <td>
+                <button onclick="addToCart(this)">Thêm</button>
+            </td>
+
+        </tr>
+
+        <tr>
+            <td>2</td>
+            <td>sinh tố dừa</td>
+
+            <td>
+                <select onchange="autoSize(this)">
+                    <option value="">Chọn giá</option>
+                    <option value="20000">20.000</option>
+                    <option value="25000">25.000</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn đường</option>
+                    <option value="Ít đường">Ít đường</option>
+                    <option value="Vừa">Vừa</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn đá</option>
+                    <option value="Ít đá">Ít đá</option>
+                    <option value="Vừa">Vừa</option>
+                    <option value="Nhiều">Nhiều</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn size</option>
+                    <option value="500ml">500ml</option>
+                    <option value="750ml">750ml</option>
+                </select>
+            </td>
+
+            <td>
+                <input type="number" min="1" value="1">
+            </td>
+
+            <td>
+                <button onclick="addToCart(this)">Thêm</button>
+            </td>
+
+        </tr>
+
+        <tr>
+            <td>3</td>
+            <td>sinh tố xoài</td>
+
+            <td>
+                <select onchange="autoSize(this)">
+                    <option value="">Chọn giá</option>
+                    <option value="20000">20.000</option>
+                    <option value="25000">25.000</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn đường</option>
+                    <option value="Ít đường">Ít đường</option>
+                    <option value="Vừa">Vừa</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn đá</option>
+                    <option value="Ít đá">Ít đá</option>
+                    <option value="Vừa">Vừa</option>
+                    <option value="Nhiều">Nhiều</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn size</option>
+                    <option value="500ml">500ml</option>
+                    <option value="750ml">750ml</option>
+                </select>
+            </td>
+
+            <td>
+                <input type="number" min="1" value="1">
+            </td>
+
+            <td>
+                <button onclick="addToCart(this)">Thêm</button>
+            </td>
+
+        </tr>
+
+        <tr>
+            <td>4</td>
+            <td>sinh tố dâu tây</td>
+
+            <td>
+                <select onchange="autoSize(this)">
+                    <option value="">Chọn giá</option>
+                    <option value="20000">20.000</option>
+                    <option value="25000">25.000</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn đường</option>
+                    <option value="Ít đường">Ít đường</option>
+                    <option value="Vừa">Vừa</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn đá</option>
+                    <option value="Ít đá">Ít đá</option>
+                    <option value="Vừa">Vừa</option>
+                    <option value="Nhiều">Nhiều</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn size</option>
+                    <option value="500ml">500ml</option>
+                    <option value="750ml">750ml</option>
+                </select>
+            </td>
+
+            <td>
+                <input type="number" min="1" value="1">
+            </td>
+
+            <td>
+                <button onclick="addToCart(this)">Thêm</button>
+            </td>
+
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>Bơ già dừa non</td>
+
+            <td>
+                <select onchange="autoSize(this)">
+                    <option value="">Chọn giá</option>
+                    <option value="20000">20.000</option>
+                    <option value="25000">25.000</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn topping</option>
+                    <option value="ít dừa">Ít dừa</option>
+                    <option value="nhiều dừa">Nhiều dừa</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn đá</option>
+                    <option value="Ít đá">Ít đá</option>
+                    <option value="Vừa">Vừa</option>
+                    <option value="Nhiều">Nhiều</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn size</option>
+                    <option value="500ml">500ml</option>
+                    <option value="750ml">750ml</option>
+                </select>
+            </td>
+
+            <td>
+                <input type="number" min="1" value="1">
+            </td>
+
+            <td>
+                <button onclick="addToCart(this)">Thêm</button>
+            </td>
+        </tr>
+
+
+        <tr>
+            <td>6</td>
+            <td>Nước ép cam</td>
+
+            <td>
+                <select onchange="autoSize(this)">
+                    <option value="">Chọn giá</option>
+                    <option value="20000">20.000</option>
+                    <option value="25000">25.000</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn đường</option>
+                    <option value="Ít đường">Ít đường</option>
+                    <option value="Vừa">Vừa</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn đá</option>
+                    <option value="Ít đá">Ít đá</option>
+                    <option value="Vừa">Vừa</option>
+                    <option value="Nhiều">Nhiều</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn size</option>
+                    <option value="500ml">500ml</option>
+                    <option value="750ml">750ml</option>
+                </select>
+            </td>
+
+            <td>
+                <input type="number" min="1" value="1">
+            </td>
+
+            <td>
+                <button onclick="addToCart(this)">Thêm</button>
+            </td>
+        </tr>
+
+
+        <tr>
+            <td>7</td>
+            <td>Nước ép cà rốt</td>
+
+            <td>
+                <select onchange="autoSize(this)">
+                    <option value="">Chọn giá</option>
+                    <option value="20000">20.000</option>
+                    <option value="25000">25.000</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn đường</option>
+                    <option value="Ít đường">Ít đường</option>
+                    <option value="Vừa">Vừa</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn đá</option>
+                    <option value="Ít đá">Ít đá</option>
+                    <option value="Vừa">Vừa</option>
+                    <option value="Nhiều">Nhiều</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn size</option>
+                    <option value="500ml">500ml</option>
+                    <option value="750ml">750ml</option>
+                </select>
+            </td>
+
+            <td>
+                <input type="number" min="1" value="1">
+            </td>
+
+            <td>
+                <button onclick="addToCart(this)">Thêm</button>
+            </td>
+        </tr>
+
+
+        <tr>
+            <td>8</td>
+            <td>Nước ép dưa hấu</td>
+
+            <td>
+                <select onchange="autoSize(this)">
+                    <option value="">Chọn giá</option>
+                    <option value="20000">20.000</option>
+                    <option value="25000">25.000</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn đường</option>
+                    <option value="Ít đường">Ít đường</option>
+                    <option value="Vừa">Vừa</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn đá</option>
+                    <option value="Ít đá">Ít đá</option>
+                    <option value="Vừa">Vừa</option>
+                    <option value="Nhiều">Nhiều</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn size</option>
+                    <option value="500ml">500ml</option>
+                    <option value="750ml">750ml</option>
+                </select>
+            </td>
+
+            <td>
+                <input type="number" min="1" value="1">
+            </td>
+
+            <td>
+                <button onclick="addToCart(this)">Thêm</button>
+            </td>
+        </tr>
+
+
+        <tr>
+            <td>9</td>
+            <td>Nước ép dừa</td>
+
+            <td>
+                <select onchange="autoSize(this)">
+                    <option value="">Chọn giá</option>
+                    <option value="20000">20.000</option>
+                    <option value="25000">25.000</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn đường</option>
+                    <option value="Ít đường">Ít đường</option>
+                    <option value="Vừa">Vừa</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn đá</option>
+                    <option value="Ít đá">Ít đá</option>
+                    <option value="Vừa">Vừa</option>
+                    <option value="Nhiều">Nhiều</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn size</option>
+                    <option value="500ml">500ml</option>
+                    <option value="750ml">750ml</option>
+                </select>
+            </td>
+
+            <td>
+                <input type="number" min="1" value="1">
+            </td>
+
+            <td>
+                <button onclick="addToCart(this)">Thêm</button>
+            </td>
+        </tr>
+
+
+        <tr>
+            <td>10</td>
+            <td>Nước ép dưa lưới</td>
+
+            <td>
+                <select onchange="autoSize(this)">
+                    <option value="">Chọn giá</option>
+                    <option value="20000">20.000</option>
+                    <option value="25000">25.000</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn đường</option>
+                    <option value="Ít đường">Ít đường</option>
+                    <option value="Vừa">Vừa</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn đá</option>
+                    <option value="Ít đá">Ít đá</option>
+                    <option value="Vừa">Vừa</option>
+                    <option value="Nhiều">Nhiều</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn size</option>
+                    <option value="500ml">500ml</option>
+                    <option value="750ml">750ml</option>
+                </select>
+            </td>
+
+            <td>
+                <input type="number" min="1" value="1">
+            </td>
+
+            <td>
+                <button onclick="addToCart(this)">Thêm</button>
+            </td>
+        </tr>
+
+
+        <tr>
+            <td>11</td>
+            <td>Nước ép táo</td>
+            <td>
+                <select onchange="autoSize(this)">
+                    <option value="">Chọn giá</option>
+                    <option value="20000">20.000</option>
+                    <option value="25000">25.000</option>
+                </select>
+            </td>
+            <td>
+                <select>
+                    <option value="">Chọn đường</option>
+                    <option value="Ít đường">Ít đường</option>
+                    <option value="Vừa">Vừa</option>
+                </select>
+            </td>
+            <td>
+                <select>
+                    <option value="">Chọn đá</option>
+                    <option value="Ít đá">Ít đá</option>
+                    <option value="Vừa">Vừa</option>
+                    <option value="Nhiều">Nhiều</option>
+                </select>
+            </td>
+            <td>
+                <select>
+                    <option value="">Chọn size</option>
+                    <option value="500ml">500ml</option>
+                    <option value="750ml">750ml</option>
+                </select>
+            </td>
+            <td>
+                <input type="number" min="1" value="1">
+            </td>
+            <td>
+                <button onclick="addToCart(this)">Thêm</button>
+            </td>
+        </tr>
+
+
+        <tr>
+            <td>12</td>
+            <td>Nước ép ổi</td>
+            <td>
+                <select onchange="autoSize(this)">
+                    <option value="">Chọn giá</option>
+                    <option value="20000">20.000</option>
+                    <option value="25000">25.000</option>
+                </select>
+            </td>
+            <td>
+                <select>
+                    <option value="">Chọn đường</option>
+                    <option value="Ít đường">Ít đường</option>
+                    <option value="Vừa">Vừa</option>
+                </select>
+            </td>
+            <td>
+                <select>
+                    <option value="">Chọn đá</option>
+                    <option value="Ít đá">Ít đá</option>
+                    <option value="Vừa">Vừa</option>
+                    <option value="Nhiều">Nhiều</option>
+                </select>
+            </td>
+            <td>
+                <select>
+                    <option value="">Chọn size</option>
+                    <option value="500ml">500ml</option>
+                    <option value="750ml">750ml</option>
+                </select>
+            </td>
+            <td>
+                <input type="number" min="1" value="1">
+            </td>
+            <td>
+                <button onclick="addToCart(this)">Thêm</button>
+            </td>
+        </tr>
+
+
+        <tr>
+            <td>13</td>
+            <td>Sinh tố mix</td>
+
+            <td>
+                <select onchange="autoSize(this)">
+                    <option value="">Chọn giá</option>
+                    <option value="20000">20.000</option>
+                    <option value="25000">25.000</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn đường</option>
+                    <option value="Ít đường">Ít đường</option>
+                    <option value="Vừa">Vừa</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn loại hoa quả</option>
+                    <option value="Bơ">Bơ</option>
+                    <option value="Dâu">Dâu</option>
+                    <option value="Xoài">Xoài</option>
+                    <option value="Dừa">Dừa</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn size</option>
+                    <option value="500ml">500ml</option>
+                    <option value="750ml">750ml</option>
+                </select>
+            </td>
+
+            <td>
+                <input type="number" min="1" value="1">
+            </td>
+
+            <td>
+                <button onclick="addToCart(this)">Thêm</button>
+            </td>
+        </tr>
+
+
+        <tr>
+            <td>14</td>
+            <td>Nước ép mix</td>
+
+            <td>
+                <select onchange="autoSize(this)">
+                    <option value="">Chọn giá</option>
+                    <option value="20000">20.000</option>
+                    <option value="25000">25.000</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn đường</option>
+                    <option value="Ít đường">Ít đường</option>
+                    <option value="Vừa">Vừa</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn loại hoa quả</option>
+                    <option value="cam">Cam</option>
+                    <option value="táo">Táo</option>
+                    <option value="dưa hấu">Dưa hấu</option>
+                    <option value="dừa">Dừa</option>
+                    <option value="ổi">Ổi</option>
+                    <option value="dưa lưới">Dưa lưới</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn size</option>
+                    <option value="500ml">500ml</option>
+                    <option value="750ml">750ml</option>
+                </select>
+            </td>
+
+            <td>
+                <input type="number" min="1" value="1">
+            </td>
+
+            <td>
+                <button onclick="addToCart(this)">Thêm</button>
+            </td>
+        </tr>
+
+
+        <tr>
+            <td>15</td>
+            <td>Hoa quả dầm</td>
+
+            <td>
+                <select onchange="autoSize(this)">
+                    <option value="">Chọn giá</option>
+                    <option value="20000">20.000</option>
+                    <option value="25000">25.000</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn muối</option>
+                    <option value="ít muối">Ít muối</option>
+                    <option value="vừa muối">Vừa muối</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn loại hoa quả</option>
+                    <option value="cam">Cam</option>
+                    <option value="táo">Táo</option>
+                    <option value="dưa hấu">Dưa hấu</option>
+                    <option value="dừa">Dừa</option>
+                    <option value="ổi">Ổi</option>
+                    <option value="dưa lưới">Dưa lưới</option>
+                    <option value="bơ">Bơ</option>
+                    <option value="dâu">Dâu</option>
+                    <option value="xoài">Xoài</option>
+                </select>
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Chọn loại</option>
+                    <option value="mix 1 loại">Mix 1 loại</option>
+                    <option value="mix 3 loại">Mix 3 loại</option>
+                    <option value="mix 5 loại">Mix 5 loại</option>
+                    <option value="mix 7 loại">Mix 7 loại</option>
+                </select>
+            </td>
+
+            <td>
+                <input type="number" min="1" value="1">
+            </td>
+
+            <td>
+                <button onclick="addToCart(this)">Thêm</button>
+            </td>
+
+        </tr>
+
+    </table>
+
+    <br><br>
+    </div>
+
+    </div>
+
+    <script src="main.js"></script>
+
+</body>
+
+</html>

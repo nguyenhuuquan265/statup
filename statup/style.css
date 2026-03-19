@@ -1,0 +1,162 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+
+main {
+    padding: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+h1 {
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+.bill{
+    background-color: orange;
+    padding:15px;
+    margin-bottom:20px;
+    border-radius:10px;
+}
+.bill table{
+    background-color:white;
+    width:100%;
+}
+
+.bill h3{
+    color:white;
+}
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.search-box input {
+    padding: 10px;
+    width: 400px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.btn-add {
+    background-color: #dc3545;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 15px;
+}
+     
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #f0ffac;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+button[onclick="order()"]{
+    padding:10px 15px;
+    font-size:15px;
+    background-color:rgb(234, 144, 54);
+    color:white;
+    border:none;
+    border-radius:16px;
+}
+
+th,
+td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #dee2e6;
+}
+
+th {
+    background-color: #74fb14;
+    font-weight: normal;
+}
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+}
+
+.modal-content{
+background:white;
+width:400px;
+margin:100px auto;
+padding:20px;
+border-radius:8px;
+}
+
+.modal input{
+width:100%;
+margin:5px 0;
+padding:8px;
+}
+
+.close{
+float:right;
+cursor:pointer;
+font-size:20px;
+}
+#cartBox{
+position:fixed;
+top:0;
+right:-90%; /* ẩn ra ngoài màn hình */
+width:90%;   /* chiều ngang giỏ hàng */
+height:90%;  /* cao hết màn hình */
+background:white;
+box-shadow:-5px 0 20px rgba(0,0,0,0.3);
+padding:20px;
+overflow-y:auto;  /* có thanh cuộn nếu nhiều sản phẩm */
+transition:0.4s;
+z-index:999;
+
+}
+
+#cartBox.showCart{
+right:0;
+}
+
+.cart-icon{
+position:fixed;
+top:20px;
+right:20px;
+font-size:28px;
+cursor:pointer;
+background:white;
+padding:10px 15px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+#cartCount{
+background:red;
+color:white;
+padding:2px 7px;
+border-radius:50%;
+font-size:14px;
+}
+.fly-item{
+position:fixed;
+z-index:999;
+transition:all 0.8s ease;
+}
